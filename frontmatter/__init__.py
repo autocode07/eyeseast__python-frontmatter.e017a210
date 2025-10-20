@@ -229,7 +229,7 @@ class Post(object):
         return self.metadata.values()
 
     def to_dict(self):
-        "Post as a dict, for serializing"
+        """Post as a dict, for serializing"""
         d = self.metadata.copy()
         d['content'] = self.content
         return d
