@@ -64,7 +64,6 @@ def parse(text, encoding='utf-8', **defaults):
 
     for delim in handlers:
         if text.startswith(delim):
-            handler = handlers[delim]
             break
     else:
         return metadata, text
@@ -75,9 +74,6 @@ def parse(text, encoding='utf-8', **defaults):
     except ValueError:
         # if we can't split, bail
         return metadata, text
-
-    # parse, now that we have frontmatter
-    fm = handler.load(fm)
     if isinstance(fm, dict):
         metadata.update(fm)
 
