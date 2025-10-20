@@ -198,8 +198,9 @@ class Post(object):
         return self.metadata[name]        
 
     def __setitem__(self, name, value):
-        "Set a metadata key"
-        self.metadata[name] = value
+        """Set a metadata key"""
+        """TODO: Implement this function"""
+        pass
 
     def __delitem__(self, name):
         "Delete a metadata key"
