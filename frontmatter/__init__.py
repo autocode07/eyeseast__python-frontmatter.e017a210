@@ -225,7 +225,7 @@ class Post(object):
         return self.metadata.keys()
 
     def values(self):
-        "Return metadata values"
+        """Return metadata values"""
         return self.metadata.values()
 
     def to_dict(self):
