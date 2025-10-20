@@ -69,13 +69,6 @@ def parse(text, encoding='utf-8', **defaults):
     else:
         return metadata, text
 
-    # split on the delimiters
-    try:
-        fm, content = handler.split(text)
-    except ValueError:
-        # if we can't split, bail
-        return metadata, text
-
     # parse, now that we have frontmatter
     fm = handler.load(fm)
     if isinstance(fm, dict):
