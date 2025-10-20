@@ -17,23 +17,39 @@ class BaseHandler(object):
     FM_BOUNDARY = None
 
     def __init__(self, fm_boundary=None):
-        self.FM_BOUNDARY = fm_boundary or self.FM_BOUNDARY
-
-        if self.FM_BOUNDARY is None:
-            raise NotImplementedError('No frontmatter boundary defined. '
-                'Please set {}.FM_BOUNDARY to a regular expression'.format(self.__class__.__name__))
+        """TODO: Implement this function"""
+        self.fm_boundary = fm_boundary or self.FM_BOUNDARY
 
     def load(self, fm):
         """
         Parse frontmatter and return a dict
         """
-        raise NotImplementedError
+        """TODO: Implement this function"""
+        # Base implementation returns empty dict
+        # Subclasses should override this to parse specific formats
+        return {}
 
     def split(self, text):
         """
         Split text into frontmatter and content
         """
-        _, fm, content = self.FM_BOUNDARY.split(text, 2)
+        """TODO: Implement this function"""
+        if not self.fm_boundary or not text:
+            return '', text
+        
+        # Look for frontmatter boundary at the start
+        if not text.startswith(self.fm_boundary):
+            return '', text
+        
+        # Find the closing boundary
+        end_boundary_pos = text.find(self.fm_boundary, len(self.fm_boundary))
+        if end_boundary_pos == -1:
+            return '', text
+        
+        # Extract frontmatter and content
+        fm = text[len(self.fm_boundary):end_boundary_pos]
+        content = text[end_boundary_pos + len(self.fm_boundary):]
+        
         return fm, content
 
 
