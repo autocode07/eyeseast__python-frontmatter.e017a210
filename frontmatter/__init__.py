@@ -62,13 +62,6 @@ def parse(text, encoding='utf-8', **defaults):
     # metadata starts with defaults
     metadata = defaults.copy()
 
-    for delim in handlers:
-        if text.startswith(delim):
-            handler = handlers[delim]
-            break
-    else:
-        return metadata, text
-
     # split on the delimiters
     try:
         fm, content = handler.split(text)
