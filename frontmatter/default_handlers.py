@@ -46,14 +46,19 @@ class YAMLHandler(BaseHandler):
 
 
 class JSONHandler(BaseHandler):
-    FM_BOUNDARY = re.compile(r'^(?:{|})$', re.MULTILINE)
+    FM_BOUNDARY = re.compile('^(?:{|})$', re.MULTILINE)
 
     def load(self, fm):
+        """TODO: Implement this function"""
         return json.loads(fm)
 
     def split(self, text):
-        _, fm, content = self.FM_BOUNDARY.split(text, 2)
-        return "{" + fm + "}", content
+        """TODO: Implement this function"""
+        parts = self.FM_BOUNDARY.split(text, 2)
+        if len(parts) < 3:
+            raise ValueError("Invalid JSON frontmatter format")
+        _, fm, content = parts
+        return fm, content
 
 
 if toml:
