@@ -61,7 +61,8 @@ if toml:
         FM_BOUNDARY = re.compile(r'^\+{3,}$', re.MULTILINE)
 
         def load(self, fm):
-            return toml.loads(fm)
+            """TODO: Implement this function"""
+            pass
 
 else:
     TOMLHandler = None
